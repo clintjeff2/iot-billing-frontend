@@ -137,9 +137,12 @@ export function TelemetryChart({
     // Adjust tooltip index if data shifted
     if (wasAtLimit && tooltipDataIndex !== null) {
       const shift = newPoints.length;
-      let newIndex = tooltipDataIndex - shift;
-      if (newIndex < 0) newIndex = null;
-      setTooltipDataIndex(newIndex);
+      const newIndex = tooltipDataIndex - shift;
+      if (newIndex < 0) {
+        setTooltipDataIndex(null);
+      } else {
+        setTooltipDataIndex(newIndex);
+      }
     }
 
     const now = performance.now();
@@ -486,11 +489,6 @@ export function TelemetryChart({
       {memoryInfo && (
         <div className="absolute bottom-1 right-2 rounded bg-black/70 px-2 py-0.5 text-[10px] text-gray-400 font-mono">
           {memoryInfo}
-        </div>
-      )}
-      {isTooltipFrozen && (
-        <div className="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-[8px] text-amber-500 uppercase font-bold tracking-wider">
-          Syncing
         </div>
       )}
     </div>
